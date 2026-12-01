@@ -1,0 +1,62 @@
+body {
+            background-color: #fff0f5;
+            color: #5c3b4d;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background-color: #e8b9d0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #713c59;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #c04f89;
+        }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #9b4d79;
+            text-align: center;
+        }
+
+        h2 {
+            color: #b34d80;
+        }
+
+        h3 {
+            color: #8e4770;
+        }
+
+        p {
+            color: #604858;
+            line-height: 1.6;
+        }
+        .quem{
+    animation: aumentar 2s infinite;
+}
+@keyframes aumentar{
+    0% {transform: scale(1);}
+    50% {transform: scale(1.5);}
+    100% {transform: scale(1);}
+}
+.coisas{
+    animation: girar 2s infinite;
+}
+@keyframes girar{
+    from{ transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}

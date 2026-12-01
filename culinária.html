@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Minhas receitas favoritas">
+
+    <title>Minhas Receitas Favoritas</title>
+
+    <style>
+
+           {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fff0f5, #fce4ec, #f3e5f5);
+            color: #5c3b4d;
+            font-family: Arial, sans-serif;
+        }
+
+
+        .cabecalho {
+            background: linear-gradient(135deg, #a83d79, #d76cae);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom: 6px solid #f5b6d2;
+        }
+
+        .cabecalho h1 {
+            font-size: 38px;
+            margin: 0;
+            color: white;
+        }
+
+        .cabecalho p {
+            color: white;
+            font-size: 17px;
+        }
+
+        nav {
+            background-color: #79365f;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffc4df;
+            text-decoration: underline;
+        }
+
+
+        .apresentacao {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .apresentacao h2 {
+            color: #a83d79;
+            font-size: 28px;
+        }
+
+        .apresentacao p {
+            font-size: 16px;
+        }
+
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .receita {
+            background-color: white;
+            border: 2px solid #e9a6c7;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(120, 40, 90, 0.12);
+            position: relative;
+        }
+
+        .receita:hover {
+            box-shadow: 0 10px 25px rgba(120, 40, 90, 0.22);
+        }
+
+
+        .etiqueta {
+            position: absolute;
+            top: 15px;
+            right: -8px;
+            background-color: #d857a0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .receita img {
+            width: 230px;
+            height: 170px;
+            border: 4px solid #f4b5d3;
+            border-radius: 15px;
+            display: block;
+            margin: 15px auto;
+        }
+
+        h2 {
+            color: #b34d80;
+            border-bottom: 2px solid #f3bfd8;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #934b79;
+            margin-top: 25px;
+        }
+
+        p {
+            line-height: 1.8;
+        }
+
+        .tempo {
+            display: inline-block;
+            background-color: #ffe4ef;
+            color: #a83d79;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        ul, ol {
+            background-color: #fff5f9;
+            border-left: 4px solid #d76cae;
+            border-radius: 8px;
+            padding: 18px 40px;
+            line-height: 2;
+        }
+
+        li {
+            padding-left: 5px;
+        }
+
+        li::marker {
+            color: #c44c91;
+        }
+
+        .dica {
+            border: 2px dashed #d98ab4;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+
+        .tabela {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 35px auto;
+            box-shadow: 0 5px 15px rgba(120, 40, 90, 0.12);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background-color: #a83d79;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            border: 1px solid #edc2d8;
+            padding: 13px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fff0f5;
+        }
+
+        tr:hover {
+            background-color: #fce0ed;
+        }
+
+
+        .voltar {
+            display: inline-block;
+            background-color: #8e3260;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            margin: 20px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .topo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #a83d79;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 20px;
+            box-shadow: 0 3px 10px #999;
+            z-index: 101;
+        }
+
+        .topo:hover {
+            background-color: #68264c;
+        }
+
+        footer {
+            background-color: #681f4c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: white;
+        }
+        .dica{
+            width: 250px;
+            height: 100px;
+            border: 2px solid black;
+            background-color: rgb(245, 201, 218);
+            overflow: visible;
+        }
+        .etiqueta{
+            background-color: rgb(151, 151, 228);
+            color: white;
+            padding: 15px;
+            border: none;
+            transition: 3s;
+        }
+        .etiqueta:hover{
+            background-color: blueviolet;
+        }
+         .doce{
+            width: 150px;
+            height: 100px;
+            transition: 0.5s;
+        }
+        .doce:hover{
+            width: 250px;
+            height: 250px;
+        }
+          .macarronada{
+             width: 150px;
+            height: 100px;
+            background-color: darkolivegreen;
+            transition: 0.5s;
+
+        }
+        .macarronada:hover{
+            transform: translate( 30px, 20px);
+
+        }
+        .palha{
+            width: 150px;
+            height: 100px;
+            background-color: darkorange;
+            transition: 0.5s;
+
+        }
+        .palha:hover{
+            transform: rotate(15deg);
+        }
+    </style>
+
+    </style>
+</head>
+
+<body>
+
+    <header class="cabecalho" id="inicio">
+
+        <h1> Minhas Receitas Favoritas</h1>
+
+    </header>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#brigadeiro">Brigadeiro</a>
+        <a href="#macarronada">Macarronada</a>
+        <a href="#palha">Palha Italiana</a>
+        <a href="#tabela">Resumo</a>
+    </nav>
+
+    <section class="apresentacao">
+
+        <p>
+            Aqui você encontra algumas das minhas receitas
+            favoritas, com ingredientes simples e preparos
+            deliciosos para compartilhar.
+        </p>
+
+    </section>
+
+    <main>
+
+        <article class="receita" id="brigadeiro">
+
+            <span class="etiqueta">Doce favorito</span>
+
+            <img src="brigadeiro.jpg"
+            alt="Doces de chocolate" class="doce">
+
+            <div class="conteudo">
+
+                <h2>🍫 1. Brigadeiro</h2>
+
+                <span class="tempo">
+                     Tempo: aproximadamente 25 minutos
+                </span>
+
+                <p>
+                    O brigadeiro é um doce muito popular
+                    no Brasil, perfeito para festas,
+                    comemorações ou para matar a vontade
+                    de comer um docinho.
+                </p>
+
+                <h3>Ingredientes</h3>
+
+                <ul>
+                    <li>1 lata de leite condensado (395 g)</li>
+                    <li>2 colheres de chocolate em pó</li>
+                    <li>1 colher de manteiga</li>
+                    <li>Chocolate granulado a gosto</li>
+                </ul>
+
+                <h3>Modo de preparo</h3>
+
+                <ol>
+                    <li>Coloque os ingredientes em uma panela.</li>
+                    <li>Misture bem e leve ao fogo baixo.</li>
+                    <li>Mexa até desgrudar do fundo da panela.</li>
+                    <li>Desligue o fogo e deixe esfriar.</li>
+                    <li>Faça bolinhas e passe no granulado.</li>
+                </ol>
+
+                <div class="dica">
+                    <strong> Dica:</strong>
+                    Para comer de colher, desligue o fogo
+                    um pouco antes de a mistura ficar firme.
+                </div>
+
+            </div>
+        </article>
+
+        <article class="receita" id="macarronada">
+
+            <span class="etiqueta"> Receita especial</span>
+
+            <img src="macarronada-de-frango-com-creme-de-leite-.webp"
+            alt="macarronada" class="macarronada">
+
+            <div class="conteudo">
+
+                <h2> 2. Macarronada</h2>
+
+                <span class="tempo">
+                     Tempo: aproximadamente 30 minutos
+                </span>
+
+                <p>
+                    A macarronada é uma opção prática
+                    e saborosa para o almoço ou jantar,
+                    especialmente para compartilhar
+                    com a família.
+                </p>
+
+                <h3>Ingredientes</h3>
+
+                <ul>
+                    <li>250 g de macarrão</li>
+                    <li>1 sachê de molho de tomate</li>
+                    <li>1/2 cebola picada</li>
+                    <li>1 dente de alho picado</li>
+                    <li>1 colher de azeite</li>
+                    <li>Sal a gosto</li>
+                    <li>Queijo ralado a gosto</li>
+                    <li>Água para cozinhar</li>
+                </ul>
+
+                <h3>Modo de preparo</h3>
+
+                <ol>
+                    <li>Ferva a água e cozinhe o macarrão.</li>
+                    <li>Em outra panela, aqueça o azeite.</li>
+                    <li>Refogue a cebola e o alho.</li>
+                    <li>Acrescente o molho de tomate.</li>
+                    <li>Misture o macarrão ao molho.</li>
+                    <li>Finalize com queijo ralado.</li>
+                </ol>
+
+                <div class="dica">
+                    <strong> Dica:</strong>
+                    Você pode acrescentar milho, ervas,
+                    legumes ou carne moída ao molho.
+                </div>
+
+            </div>
+        </article>
+         <article class="receita" id="palha">
+
+            <span class="etiqueta"> Sobremesa</span>
+
+            <img src="palha italiana.jpg"
+            alt="palha" class="palha">
+
+            <div class="conteudo">
+
+                <h2> 3. Palha Italiana</h2>
+
+                <span class="tempo">
+                     Tempo: 25 minutos + tempo para gelar
+                </span>
+
+                <p>
+                    A palha italiana é uma sobremesa
+                    feita com brigadeiro e pedaços
+                    de biscoito, com uma textura
+                    cremosa e crocante.
+                </p>
+
+                <h3>Ingredientes</h3>
+
+                <ul>
+                    <li>1 lata de leite condensado</li>
+                    <li>2 colheres de chocolate em pó</li>
+                    <li>1 colher de manteiga</li>
+                    <li>100 g de biscoito maisena</li>
+                    <li>Açúcar refinado opcional</li>
+                </ul>
+
+                <h3>Modo de preparo</h3>
+
+                <ol>
+                    <li>Coloque os ingredientes em uma panela.</li>
+                    <li>Cozinhe até obter um brigadeiro firme.</li>
+                    <li>Quebre os biscoitos em pedaços pequenos.</li>
+                    <li>Misture os biscoitos ao brigadeiro.</li>
+                    <li>Coloque em uma forma e leve à geladeira.</li>
+                    <li>Corte em quadradinhos e finalize com açúcar.</li>
+                </ol>
+
+                <div class="dica">
+                    <strong> Dica:</strong>
+                    Espere a mistura esfriar bem antes
+                    de cortar para conseguir quadradinhos
+                    mais bonitos.
+                </div>
+
+            </div>
+        </article>
+
+        <section class="tabela" id="tabela">
+
+            <h2> Resumo das receitas</h2>
+
+            <table>
+
+                <tr>
+                    <th>Receita</th>
+                    <th>Tempo</th>
+                    <th>Categoria</th>
+                </tr>
+
+                <tr>
+                    <td>Brigadeiro</td>
+                    <td>25 minutos</td>
+                    <td>Doce</td>
+                </tr>
+
+                <tr>
+                    <td>Macarronada</td>
+                    <td>30 minutos</td>
+                    <td>Almoço</td>
+                </tr>
+
+                <tr>
+                    <td>Palha Italiana</td>
+                    <td>25 minutos + geladeira</td>
+                    <td>Sobremesa</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <div style="text-align: center;">
+
+            <a href="index.html" class="voltar">
+                ← Página Inicial
+            </a>
+
+        </div>
+
+    </main>
+
+    <a href="#inicio" class="topo" title="Voltar ao topo">
+        ↑
+    </a>
+
+    <footer>
+
+        <p>Minha Culinária • Feito por Maria Luiza 💜</p>
+
+        <p>Feito com carinho !</p>
+
+    </footer>
+
+</body>
+</html>
